@@ -1,0 +1,76 @@
+{% extends "view.html" %}
+
+{% block view %}
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container my-5">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-white">
+            <h4 class="mb-0 text-primary fw-semibold">
+                Institute Teacher Records
+            </h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle text-center">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Institute ID</th>
+                            <th>Institute Name</th>
+                            <th>Institute Address</th>
+                            <th>Teacher Name</th>
+                            <th>Teacher subject</th>
+                            <th>Teacher Address</th>
+                            <th></th>
+                            <th style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in institute %}
+                        {% for t in i.teachers.all %}
+                        <tr>
+                            <td>{{ i.iid }}</td>
+                            <td class="fw-medium">{{ i.iname }}</td>
+                            <td>{{ i.iaddr }}</td>
+
+                            <td>{{ t.tname }}</td>
+                            <td>{{ t.tsubject }}</td>
+                            <td>{{ t.taddr }}</td>
+
+                            <td>
+                                <a href="{% url 'editTeacher' t.tid %}" class="btn btn-sm btn-outline-success me-1">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'deleteTeacher' t.tid %}" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Are you sure you want to delete this Teacher?');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-muted py-4">
+                                No Teacher records found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <a href="/" class="btn btn-lg btn-primary">back</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock %}

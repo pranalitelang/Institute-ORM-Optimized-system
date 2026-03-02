@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block base%}
+
+<form action="./addstudent" method="post">
+{{form}}
+{% csrf_token %}
+<input type="submit" value="Add Student" class="btn btn-lg btn-success">
+
+</form>
+<a href="/" class="btn btn-lg btn-primary">back</a>
+{% endblock %}
